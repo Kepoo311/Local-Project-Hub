@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local data: holds personal folder paths, never shared
+config.json
+projects-meta.json
+
+# Example projects, recreated by `npm run sandbox`
+sandbox/
+
+# Temporary files from atomic writes and editor backups
+*.tmp
+*.bak
+*.log

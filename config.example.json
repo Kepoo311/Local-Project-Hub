@@ -1,0 +1,30 @@
+{
+  "port": 4173,
+  "gitRoots": [],
+  "localRoots": [],
+  "maxDepth": 2,
+  "ignoredFolders": ["node_modules", ".venv", "venv", "vendor", "dist", "build", "__pycache__"],
+  "editors": [
+    {
+      "id": "vscode",
+      "name": "VS Code",
+      "command": "code",
+      "args": "{path}",
+      "enabled": true
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "command": "wt",
+      "args": "-d {path}",
+      "enabled": true
+    },
+    {
+      "id": "explorer",
+      "name": "Explorer",
+      "command": "explorer",
+      "args": "{path}",
+      "enabled": true
+    }
+  ]
+}

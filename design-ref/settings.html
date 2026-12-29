@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en"><head>
+<!-- MOCKUP REFERENSI, bukan kode jadi. Aturan yang berlaku ada di DESIGN.md -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Custom Editors | Local Project &amp; Git Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#0D1117',
+        'on-canvas': '#E6EDF3',
+        'surface': '#161B22',
+        'on-surface': '#E6EDF3',
+        'surface-hover': '#21262D',
+        'on-surface-hover': '#E6EDF3',
+        'surface-inset': '#0D1117',
+        'on-surface-inset': '#E6EDF3',
+        'border-default': '#30363D',
+        'border-muted': '#21262D',
+        'muted': '#8D96A0',
+        'primary': '#238636',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#2EA043',
+        'secondary': '#21262D',
+        'on-secondary': '#E6EDF3',
+        'link': '#58A6FF',
+        'focus': '#58A6FF',
+        'success': '#3FB950',
+        'success-tint': '#13261E',
+        'warning': '#D29922',
+        'warning-tint': '#282012',
+        'danger': '#F85149',
+        'danger-tint': '#2B1619',
+        'local': '#A371F7',
+        'local-tint': '#221A32',
+        'link-tint': '#162436',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'drawer-switch': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased selection:bg-link-tint selection:text-link">
+
+  <!-- Root Desktop Container with Dimmed Dashboard Background -->
+  <div class="relative min-h-[1024px] bg-canvas flex items-center justify-center p-xl overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Dimmed Background Dashboard Shell (non-interactive) -->
+    <div aria-hidden="true" class="absolute inset-0 flex flex-col opacity-25 pointer-events-none select-none">
+      <div class="bg-surface border-b border-border-default px-lg py-sm flex items-center justify-between">
+        <div class="flex items-center gap-md">
+          <div class="w-8 h-8 rounded bg-canvas border border-border-default"></div>
+          <span class="font-title text-title-md text-on-surface">Local Project &amp; Git Hub</span>
+        </div>
+        <div class="w-80 h-8 bg-canvas border border-border-default rounded"></div>
+        <div class="flex items-center gap-sm">
+          <div class="w-24 h-8 bg-secondary border border-border-default rounded"></div>
+          <div class="w-24 h-8 bg-primary border border-border-default rounded"></div>
+        </div>
+      </div>
+      <div class="bg-surface border-b border-border-default px-lg py-sm flex items-center gap-lg">
+        <span class="font-label text-label-md text-on-surface">All (14)</span>
+        <span class="font-label text-label-md text-muted">Git Repos (9)</span>
+        <span class="font-label text-label-md text-muted">Dirty Only (3)</span>
+        <span class="font-label text-label-md text-muted">Local / Tugas (5)</span>
+      </div>
+      <div class="flex-1 grid grid-cols-10">
+        <div class="col-span-7 p-lg border-r border-border-default">
+          <div class="bg-surface border border-border-default rounded h-96"></div>
+        </div>
+        <div class="col-span-3 bg-surface p-lg">
+          <div class="bg-canvas border border-border-default rounded h-64"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Overlay Scrim -->
+    <div aria-hidden="true" class="absolute inset-0 bg-canvas/75"></div>
+
+    <!-- Settings Modal Dialog -->
+    <section role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" class="relative z-10 w-full max-w-4xl bg-surface border border-border-default rounded-lg flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <header class="px-lg py-md border-b border-border-default flex items-center justify-between gap-md bg-surface">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-title-lg text-muted" aria-hidden="true">settings</span>
+          <h1 id="settings-modal-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Settings</h1>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close settings" class="inline-flex items-center justify-center w-8 h-8 bg-transparent hover:bg-surface-hover text-muted hover:text-on-surface border border-transparent hover:border-border-default rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Modal Body: Left Vertical Nav + Right Active Panel -->
+      <div class="grid grid-cols-1 md:grid-cols-12 min-h-0">
+
+        <!-- Left Vertical Navigation -->
+        <nav aria-label="Settings sections" class="md:col-span-3 border-b md:border-b-0 md:border-r border-border-default p-md bg-surface">
+          <ul class="flex md:flex-col gap-xs" role="tablist" aria-orientation="vertical">
+            <li>
+              <button type="button" role="tab" aria-selected="false" class="w-full flex items-center gap-sm px-md py-sm rounded text-left text-muted hover:text-on-surface hover:bg-surface-hover border-l-2 border-transparent font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+                <span data-design-text-token="label-md">Workspace Paths</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" role="tab" aria-selected="true" class="w-full flex items-center gap-sm px-md py-sm rounded text-left bg-surface-hover text-on-surface border-l-2 border-link font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span class="material-symbols-outlined text-title-md text-link" aria-hidden="true">terminal</span>
+                <span data-design-text-token="label-md">Custom Editors</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" role="tab" aria-selected="false" class="w-full flex items-center gap-sm px-md py-sm rounded text-left text-muted hover:text-on-surface hover:bg-surface-hover border-l-2 border-transparent font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility_off</span>
+                <span data-design-text-token="label-md">Ignored Folders</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" role="tab" aria-selected="false" class="w-full flex items-center gap-sm px-md py-sm rounded text-left text-muted hover:text-on-surface hover:bg-surface-hover border-l-2 border-transparent font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
+                <span data-design-text-token="label-md">Appearance</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Right Panel: Custom Editors -->
+        <main class="md:col-span-9 p-lg flex flex-col gap-lg bg-surface">
+
+          <!-- Section Header -->
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Custom Editors</h2>
+            <p class="font-body text-body-md text-muted text-pretty" data-design-text-token="body-md">
+              Add, edit, toggle, or remove custom editor, terminal, and file manager launchers shown in project quick actions.
+            </p>
+          </div>
+
+          <!-- Configured Editors List -->
+          <div class="bg-canvas border border-border-default rounded overflow-hidden">
+            <ul id="editor-list" class="divide-y divide-border-default">
+
+              <!-- Editor Row 1: VS Code (Enabled) -->
+              <li class="px-md py-sm flex items-center justify-between gap-md hover:bg-surface-hover/50 transition-colors">
+                <div class="flex items-center gap-md min-w-0">
+                  <!-- Toggle Switch -->
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle VS Code launcher" class="editor-toggle relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-primary border border-border-default transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus cursor-pointer">
+                    <span class="toggle-thumb inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+                  </button>
+
+                  <div class="flex items-center gap-sm min-w-0">
+                    <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">VS Code</span>
+                    <code class="px-sm py-0.5 bg-surface border border-border-default rounded-sm font-mono text-mono-sm text-link" data-design-text-token="mono-sm">code</code>
+                    <span class="font-mono text-mono-sm text-muted hidden sm:inline" data-design-text-token="mono-sm">{path}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-xs shrink-0">
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Edit VS Code" class="inline-flex items-center justify-center w-7 h-7 bg-transparent hover:bg-surface-hover text-muted hover:text-on-surface border border-transparent hover:border-border-default rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                  </button>
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Delete VS Code" class="inline-flex items-center justify-center w-7 h-7 bg-transparent hover:bg-danger-tint text-danger border border-transparent hover:border-danger/30 rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </li>
+
+              <!-- Editor Row 2: Windows Terminal (Enabled) -->
+              <li class="px-md py-sm flex items-center justify-between gap-md hover:bg-surface-hover/50 transition-colors">
+                <div class="flex items-center gap-md min-w-0">
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle Windows Terminal launcher" class="editor-toggle relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-primary border border-border-default transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus cursor-pointer">
+                    <span class="toggle-thumb inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+                  </button>
+
+                  <div class="flex items-center gap-sm min-w-0">
+                    <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Windows Terminal</span>
+                    <code class="px-sm py-0.5 bg-surface border border-border-default rounded-sm font-mono text-mono-sm text-link" data-design-text-token="mono-sm">wt -d</code>
+                    <span class="font-mono text-mono-sm text-muted hidden sm:inline" data-design-text-token="mono-sm">{path}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-xs shrink-0">
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Edit Windows Terminal" class="inline-flex items-center justify-center w-7 h-7 bg-transparent hover:bg-surface-hover text-muted hover:text-on-surface border border-transparent hover:border-border-default rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                  </button>
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Delete Windows Terminal" class="inline-flex items-center justify-center w-7 h-7 bg-transparent hover:bg-danger-tint text-danger border border-transparent hover:border-danger/30 rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </li>
+
+              <!-- Editor Row 3: File Explorer (Enabled) -->
+              <li class="px-md py-sm flex items-center justify-between gap-md hover:bg-surface-hover/50 transition-colors">
+                <div class="flex items-center gap-md min-w-0">
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle File Explorer launcher" class="editor-toggle relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-primary border border-border-default transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus cursor-pointer">
+                    <span class="toggle-thumb inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+                  </button>
+
+                  <div class="flex items-center gap-sm min-w-0">
+                    <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">File Explorer</span>
+                    <code class="px-sm py-0.5 bg-surface border border-border-default rounded-sm font-mono text-mono-sm text-link" data-design-text-token="mono-sm">explorer</code>
+                    <span class="font-mono text-mono-sm text-muted hidden sm:inline" data-design-text-token="mono-sm">{path}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-xs shrink-0">
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Edit File Explorer" class="inline-flex items-center justify-center w-7 h-7 bg-transparent hover:bg-surface-hover text-muted hover:text-on-surface border border-transparent hover:border-border-default rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                  </button>
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Delete File Explorer" class="inline-flex items-center justify-center w-7 h-7 bg-transparent hover:bg-danger-tint text-danger border border-transparent hover:border-danger/30 rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </li>
+
+              <!-- Editor Row 4: Cursor (Disabled) -->
+              <li class="px-md py-sm flex items-center justify-between gap-md hover:bg-surface-hover/50 transition-colors">
+                <div class="flex items-center gap-md min-w-0">
+                  <button type="button" role="switch" aria-checked="false" aria-label="Toggle Cursor launcher" class="editor-toggle relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-surface-hover border border-border-default transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus cursor-pointer">
+                    <span class="toggle-thumb inline-block h-3.5 w-3.5 translate-x-0.5 rounded-full bg-muted transition-transform duration-state-change ease-state-change"></span>
+                  </button>
+
+                  <div class="flex items-center gap-sm min-w-0">
+                    <span class="font-label text-label-md text-muted" data-design-text-token="label-md">Cursor</span>
+                    <code class="px-sm py-0.5 bg-surface border border-border-default rounded-sm font-mono text-mono-sm text-muted" data-design-text-token="mono-sm">cursor</code>
+                    <span class="font-mono text-mono-sm text-muted hidden sm:inline" data-design-text-token="mono-sm">{path}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-xs shrink-0">
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Edit Cursor" class="inline-flex items-center justify-center w-7 h-7 bg-transparent hover:bg-surface-hover text-muted hover:text-on-surface border border-transparent hover:border-border-default rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                  </button>
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Delete Cursor" class="inline-flex items-center justify-center w-7 h-7 bg-transparent hover:bg-danger-tint text-danger border border-transparent hover:border-danger/30 rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </li>
+
+            </ul>
+          </div>
+
+          <!-- Bottom Inline Form Card: Add New Editor -->
+          <form onsubmit="return false;" class="bg-canvas border border-border-default rounded p-md flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <h3 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Add Custom Launcher</h3>
+              <span class="font-mono text-mono-sm text-muted" data-design-text-token="mono-sm">Placeholder: {path}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="editor-label" class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Label</label>
+                <input id="editor-label" type="text" placeholder="e.g. Zed Editor" class="w-full px-md py-xs bg-canvas text-on-canvas placeholder-muted border border-border-default rounded font-body text-body-md focus:outline-none focus:border-focus focus:ring-1 focus:ring-focus">
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="editor-command" class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Command / Executable Path</label>
+                <input id="editor-command" type="text" placeholder="e.g. zed" class="w-full px-md py-xs bg-canvas text-on-canvas placeholder-muted border border-border-default rounded font-mono text-mono-sm focus:outline-none focus:border-focus focus:ring-1 focus:ring-focus">
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="editor-args" class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Arguments (e.g., {path})</label>
+                <input id="editor-args" type="text" placeholder="{path}" class="w-full px-md py-xs bg-canvas text-on-canvas placeholder-muted border border-border-default rounded font-mono text-mono-sm focus:outline-none focus:border-focus focus:ring-1 focus:ring-focus">
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-xs px-md py-xs bg-primary hover:bg-primary-hover text-on-primary border border-border-default rounded font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span data-design-text-token="label-md">+ Add Editor</span>
+              </button>
+            </div>
+          </form>
+
+        </main>
+      </div>
+
+      <!-- Modal Footer -->
+      <footer class="px-lg py-md border-t border-border-default bg-surface flex items-center justify-end gap-sm">
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs px-md py-xs bg-secondary hover:bg-border-default text-on-secondary border border-border-default rounded font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+          <span data-design-text-token="label-md">Cancel</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-xs px-md py-xs bg-primary hover:bg-primary-hover text-on-primary border border-border-default rounded font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+          <span data-design-text-token="label-md">Save Changes</span>
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const toggles = document.querySelectorAll('.editor-toggle');
+      toggles.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isChecked = btn.getAttribute('aria-checked') === 'true';
+          const next = !isChecked;
+          btn.setAttribute('aria-checked', String(next));
+          btn.classList.toggle('bg-primary', next);
+          btn.classList.toggle('bg-surface-hover', !next);
+
+          const thumb = btn.querySelector('.toggle-thumb');
+          if (thumb) {
+            thumb.classList.toggle('translate-x-4', next);
+            thumb.classList.toggle('translate-x-0.5', !next);
+            thumb.classList.toggle('bg-on-primary', next);
+            thumb.classList.toggle('bg-muted', !next);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

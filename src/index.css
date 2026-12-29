@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Fonts are packaged locally (no CDN) so the dashboard renders offline.
+   Only the weights DESIGN.md lists are imported: Inter 400/500/600, JetBrains Mono 500. */
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* The single source of truth for DESIGN.md tokens. Components use the generated
+   Tailwind utilities (bg-canvas, text-title-md, rounded-md) instead of hex values.
+   `static` keeps every variable in :root even while no component uses it yet, so the
+   token set stays inspectable and Phase 1 can pick tokens up without a CSS edit. */
+@theme static {
+  /* Colors. Status colours always ship with their -tint background. */
+  --color-canvas: #0d1117;
+  --color-surface: #161b22;
+  --color-surface-hover: #21262d;
+  --color-on-surface: #e6edf3;
+  --color-muted: #8d96a0;
+  --color-border-default: #30363d;
+  --color-primary: #238636;
+  --color-primary-hover: #1f7a31;
+  --color-on-primary: #ffffff;
+  --color-secondary: #21262d;
+  --color-secondary-hover: #30363d;
+  --color-link: #58a6ff;
+  --color-link-tint: #162436;
+  --color-success: #3fb950;
+  --color-success-tint: #13261e;
+  --color-warning: #d29922;
+  --color-warning-tint: #282012;
+  --color-danger: #f85149;
+  --color-danger-tint: #2b1619;
+  --color-local: #a371f7;
+  --color-local-tint: #221a32;
+
+  /* Typography. Each --text-* token carries its own line-height, weight and
+     tracking, so `text-body-md` is the whole type style, not just a size.
+     Mono tokens also need `font-mono` because a text token cannot set a family. */
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--font-weight: 600;
+  --text-title-lg--letter-spacing: -0.2px;
+
+  --text-title-md: 15px;
+  --text-title-md--line-height: 20px;
+  --text-title-md--font-weight: 600;
+  --text-title-md--letter-spacing: -0.1px;
+
+  --text-body-md: 13px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 500;
+
+  --text-label-xs: 12px;
+  --text-label-xs--line-height: 14px;
+  --text-label-xs--font-weight: 500;
+
+  --text-mono-md: 12px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--font-weight: 500;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--font-weight: 500;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Shapes. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Spacing tokens (4/8/12/16/24/32px) are deliberately absent: registering
+     --spacing-sm/md/lg would redefine max-w-md and the rest of the width scale.
+     The built-in 4px scale already covers them as p-1, gap-2, px-3, p-4, p-6, p-8. */
+
+  /* Motion: hover and focus in 100ms, panel swap in 150ms, both ease-out. */
+  --default-transition-duration: 100ms;
+  --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
+@layer base {
+  /* Dark is the only theme. index.html repeats this on <html> so the window is
+     already dark before this stylesheet finishes parsing. */
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: var(--color-canvas);
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* One global focus ring keeps every control keyboard-visible; components that
+     need a different treatment override it locally. */
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
