@@ -4,12 +4,23 @@ node_modules/
 # Build output
 dist/
 
-# Local data: holds personal folder paths, never shared
+# Local data: holds personal folder paths and workspace roots, never shared
 config.json
 projects-meta.json
+hub.log
 
 # Example projects, recreated by `npm run sandbox`
 sandbox/
+
+# Internal working notes and scratch tickets (not part of the public release)
+AGENTS.md
+BLUEPRINT.md
+PROJECT_STATE.md
+plan.md
+PROMPTS.md
+PROMPTS_HERMES.md
+docs/agents/
+.scratch/
 
 # Temporary files from atomic writes and editor backups
 *.tmp
